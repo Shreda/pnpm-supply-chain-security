@@ -1,0 +1,23 @@
+# Does not set semver range allowed when installing packages.
+savePrefix: ""
+# Ensure packages are at least a day old before installing them.
+# Gives community and NPM time to discover and remove vulnerabilities
+minimumReleaseAge: 1440
+# Exclude packages from the above rule. Useful for your orgs internal
+# dependencies.
+minimumReleaseAgeExclude:
+  - "@hackedbydan/*"
+
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  - "@hackedbydan/*"
+
+blockExoticSubdeps: true
+
+# Only packages in this list will be allowed to run
+# pre and post install scripts which is the main
+# delivery mechanism of supply chain attacks.
+onlyBuiltDependencies:
+  - "@hackedbydan/*"
+
+frozen-lockfile: true
